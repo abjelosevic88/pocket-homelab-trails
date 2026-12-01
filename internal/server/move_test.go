@@ -15,7 +15,7 @@ import (
 	"github.com/abjelosevic88/pocket-homelab-trails/internal/config"
 )
 
-// moveLinks starts Trails behind a fake Core whose pcx_<who>_<export|import|read>
+// moveLinks starts Trails behind a fake Core whose pcx_<who>_<export|import|read|records>
 // tokens are Pocket Move links acting for alice@ or bob@.
 func moveLinks(t *testing.T) *app {
 	t.Helper()
@@ -34,7 +34,7 @@ func moveLinks(t *testing.T) *app {
 			io.WriteString(w, `{"active":false}`)
 			return
 		}
-		scope := map[string]string{"export": core.ScopeMoveExport, "import": core.ScopeMoveImport, "read": "trails:read"}[parts[1]]
+		scope := map[string]string{"export": core.ScopeMoveExport, "import": core.ScopeMoveImport, "read": "trails:read", "records": core.ScopeRecords}[parts[1]]
 		email := parts[0] + "@example.com"
 		fmt.Fprintf(w, `{"active":true,"kind":"delegated","scope":%q,"audience":"trails","user":{"id":1,"sub":%q,"email":%q,"name":%q,"role":"member"},"app":{"id":7,"slug":"move","name":"Pocket Move"}}`, scope, email, email, parts[0])
 	}))
